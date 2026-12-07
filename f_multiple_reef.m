@@ -156,7 +156,8 @@ rng(simul); % to get a repeatable scheme of random number generation in RAND, RA
 
 INITIALISATION
 
-settings_GBR_NEW
+settings_GBR_NEW % to run the hindcast 2008-2024 (DHW & cyclone forcing stop in 2024) -> forecast starts with 2025
+% settings_GBR_NEW2026 % to run the hindcast 2008-2026 (DHW & cyclone forcing stop in 2026) -> forecast starts with 2027
 
 if META.doing_restoration == 1
 
@@ -167,7 +168,7 @@ if META.doing_restoration == 1
         % Define the reefs exposed to annual cooling
         RESTORATION.cooled_reef_ID = GBR_REEFS.Reef_ID(GBR_REEFS.LAT<-14.52 & GBR_REEFS.LAT >-18.15 ...
             & GBR_REEFS.LON < 146.92 & GBR_REEFS.Shelf_position >1);
-        % This is the arger Cairns region with 262 offshore reefs
+        % This is the larger Cairns region with 262 offshore reefs
     end
 
     settings_RESTORATION; % this needs to be called after defining RESTORATION.cooled_reef_ID
