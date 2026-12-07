@@ -22,13 +22,12 @@ META.reef_ID = [1:3806]'; % Entire GBR
 % META.reef_ID = GBR_REEFS.Reef_ID(GBR_REEFS.LAT<-14.52 & GBR_REEFS.LAT >-18.15 & GBR_REEFS.LON < 146.92); % Larger Cairns region (262 offshore reefs)
 % META.reef_ID = GBR_REEFS.Reef_ID(GBR_REEFS.LAT<-13.02 & GBR_REEFS.LAT >-19.65 & GBR_REEFS.LON < 148.5); % Greater Cairns region (545 offshore reefs)
 
-% Exclude inshore reefs
-MY_REEFS = GBR_REEFS(META.reef_ID,:);
-inshore_reefs = find(MY_REEFS.Shelf_position==1); % 80 inshore reefs out of 190, 102 out of 260
-I = 1:size(MY_REEFS,1); 
-I = setdiff(I,inshore_reefs);
-META.reef_ID = META.reef_ID(I);
-MY_REEFS = GBR_REEFS(META.reef_ID,:); % update after exclusion of inshore reefs
+%% Exclude inshore reefs
+% MY_REEFS = GBR_REEFS(META.reef_ID,:);
+% inshore_reefs = find(MY_REEFS.Shelf_position==1); % 80 inshore reefs out of 190, 102 out of 260
+% I = 1:size(MY_REEFS,1); 
+% I = setdiff(I,inshore_reefs);
+% META.reef_ID = META.reef_ID(I); % update after exclusion of inshore reefs
 
 META.nb_reefs = length(META.reef_ID);
 META.reef_lat = GBR_REEFS.LAT(META.reef_ID); % required for CoTS control
